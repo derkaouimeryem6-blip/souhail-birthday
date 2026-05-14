@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Souhail - Photos</title>
+    <style>
+        :root {
+            --barca-blue: #004D98;
+            --barca-red: #A50044;
+            --gold: #d4a853;
+            --dark: #1a1a2e;
+            --cream: #fff9f0;
+            --light: #f0e6d8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(180deg, #fdf8f4 0%, #f5e6d3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: #fffdf8;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.12);
+            border-radius: 20px;
+            margin: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                margin: 0;
+                border-radius: 0;
+                max-width: 100%;
+            }
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        @keyframes candleFlicker {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            25% { opacity: 0.7; transform: scaleY(0.9); }
+            50% { opacity: 0.9; transform: scaleY(1.05); }
+            75% { opacity: 0.6; transform: scaleY(0.85); }
+        }
+
+        @keyframes blowOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.2) translateY(-50px); }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-250px) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes openEnvelope {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(180deg); }
+        }
+
+        /* ========== PAGE PASSCODE ========== */
+        .barca-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .barca-crest {
+            width: 70px;
+            height: 70px;
+            background: transparent;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #FFD700;
+            box-shadow: 0 0 20px rgba(0, 77, 152, 0.4);
+            overflow: hidden;
+        }
+
+        .barca-crest img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .passcode-container {
+            background: linear-gradient(180deg, #0a0a1a 0%, #1a1a2e 100%);
+            border-radius: 20px;
+            padding: 28px 22px;
+            width: 100%;
+            max-width: 290px;
+            border: 2px solid #333;
+            position: relative;
+        }
+
+        .passcode-container::before {
+            content: "🔵🔴";
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.8rem;
+            background: #0a0a1a;
+            padding: 0 12px;
+            border-radius: 20px;
+        }
+
+        .passcode-title { color: #fff; font-size: 1rem; margin-bottom: 8px; letter-spacing: 1px; margin-top: 8px; }
+        .passcode-subtitle { color: #A50044; font-size: 0.75rem; margin-bottom: 18px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; }
+
+        .passcode-display { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; }
+        .passcode-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; background: transparent; transition: all 0.3s; }
+        .passcode-dot.filled { background: var(--barca-red); border-color: var(--barca-red); box-shadow: 0 0 18px rgba(165, 0, 68, 0.7); }
+        .passcode-dot.error { background: #ff4444; border-color: #ff4444; animation: shake 0.5s; }
+
+        .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .num-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-size: 1.4rem; padding: 14px; border-radius: 50%; cursor: pointer; transition: all 0.3s; width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; margin: 0 auto; font-family: 'Georgia', serif; }
+        .num-btn:hover { background: rgba(0,77,152,0.5); transform: scale(1.1); border-color: var(--barca-blue); }
+        .num-btn:active { transform: scale(0.9); background: var(--barca-red); }
+        .hint-text { color: #888; font-size: 0.75rem; margin-top: 15px; font-style: italic; }
+
+        /* ========== INSTAX CAMERA ========== */
+        .instax-body { background: linear-gradient(180deg,#f5f0e8 0%,#e8dcc8 50%,#ddd4c0 100%); border-radius: 12px; padding: 25px 20px; width: 100%; max-width: 280px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.25); cursor: pointer; transition: transform 0.3s; border: 2px solid #c4b89e; }
+        .instax-body:hover { transform: scale(1.03); }
+        .instax-lens { width: 55px; height: 55px; background: radial-gradient(circle, #222 30%, #111 60%, #000 100%); border-radius: 50%; margin: 0 auto 15px; border: 4px solid #444; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); position: relative; }
+        .instax-lens::after { content: ""; position: absolute; width: 18px; height: 18px; background: rgba(255,255,255,0.25); border-radius: 50%; top: 8px; left: 10px; }
+        .instax-viewfinder { width: 30px; height: 20px; background: #111; border-radius: 4px; margin: 0 auto 10px; border: 2px solid #555; }
+        .instax-flash-module { width: 35px; height: 18px; background: #333; border-radius: 8px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; color: #aaa; letter-spacing: 1px; }
+        .instax-brand { font-family: 'Courier New', monospace; font-weight: bold; font-size: 1.2rem; color: #555; letter-spacing: 3px; text-align: center; }
+        .instax-model { font-family: 'Courier New', monospace; font-size: 0.7rem; color: #888; letter-spacing: 2px; text-align: center; margin-top: 3px; }
+        .flash-effect { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 100; pointer-events: none; opacity: 0; transition: opacity 0.05s; }
+        .flash-effect.active { opacity: 1; transition: opacity 0s; }
+
+        /* ========== INSTAX PRINT ========== */
+        .instax-print { background: #fff; border: 3px solid #e0d5c1; border-radius: 6px; padding: 25px 20px 50px 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); width: 100%; max-width: 280px; position: relative; }
+        .instax-photo-area { width: 100%; height: 200px; background: #111; border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 5px; overflow: hidden; }
+        .instax-photo-area img { width: 100%; height: 100%; object-fit: cover; }
+        .instax-photo-label { text-align: center; margin-top: 12px; font-family: 'Courier New', monospace; font-size: 0.7rem; color: #777; letter-spacing: 1px; }
+
+        /* ========== BUTTONS ========== */
+        .btn-next { background: var(--barca-blue); color: #fff; border: none; padding: 14px 35px; border-radius: 30px; font-size: 1rem; cursor: pointer; margin-top: 25px; letter-spacing: 2px; transition: all 0.3s; font-family: 'Georgia', serif; border: 2px solid transparent; }
+        .btn-next:hover { background: #003d7a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,77,152,0.5); border-color: #FFD700; }
+        .btn-back { background: transparent; color: var(--barca-blue); border: 2px solid var(--barca-blue); padding: 12px 30px; border-radius: 30px; font-size: 0.9rem; cursor: pointer; margin-top: 20px; letter-spacing: 1px; transition: all 0.3s; font-family: 'Georgia', serif; }
+        .btn-back:hover { background: var(--barca-blue); color: #fff; }
+        .btn-red { background: var(--barca-red); }
+        .btn-red:hover { background: #800030; box-shadow: 0 8px 20px rgba(165,0,68,0.5); border-color: #FFD700; }
+
+        /* ========== BALLOONS ========== */
+        .balloons-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; font-size: 3rem; animation: float 2.5s ease-in-out infinite; }
+        .wish-text { font-size: 1.8rem; color: var(--dark); margin-top: 20px; font-weight: bold; }
+
+        /* ========== CAKE ========== */
+        .cake-container { position: relative; width: 250px; height: 280px; }
+        .cake-base { position: absolute; bottom: 0; width: 100%; height: 120px; background: linear-gradient(180deg,#f5d5a0 0%,#d4a853 100%); border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #fff; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        .cake-top { position: absolute; bottom: 115px; width: 100%; height: 40px; background: linear-gradient(180deg,#e8c880 0%,#d4a853 100%); border-radius: 10px 10px 0 0; }
+        .candles { position: absolute; bottom: 150px; width: 100%; display: flex; justify-content: center; gap: 20px; }
+        .candle { width: 8px; height: 40px; background: linear-gradient(180deg,#FFD700 0%,#FFA500 100%); border-radius: 3px; position: relative; display: flex; flex-direction: column; align-items: center; }
+        .flame { width: 14px; height: 20px; background: radial-gradient(circle, #FFE44D, #FF8C00); border-radius: 50% 50% 20% 20%; position: absolute; top: -18px; animation: candleFlicker 0.3s ease-in-out infinite; box-shadow: 0 0 10px rgba(255,140,0,0.8); }
+        .flame.blown { animation: blowOut 0.8s ease forwards; }
+        .cake-text { font-size: 0.75rem; color: #6b3a1f; text-align: center; font-weight: bold; letter-spacing: 1px; }
+
+        /* ========== GIFTS avec IMAGES ========== */
+        .gifts-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; width: 100%; max-width: 320px; }
+        .gift-box { background: linear-gradient(135deg, #004D98, #002060); border-radius: 15px; padding: 15px; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; border: 2px solid transparent; min-height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
+        .gift-box:nth-child(2) { background: linear-gradient(135deg, #A50044, #800030); }
+        .gift-box:nth-child(3) { background: linear-gradient(135deg, #d4a853, #b8860b); }
+        .gift-box:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.3); border-color: #FFD700; }
+        .gift-box img { width: 55px; height: 55px; object-fit: contain; margin-bottom: 8px; border-radius: 10px; }
+        .gift-number { font-size: 0.7rem; letter-spacing: 2px; opacity: 0.9; margin-top: 5px; font-weight: bold; }
+
+        /* ========== ENVELOPE ========== */
+        .envelope-container { width: 260px; height: 180px; cursor: pointer; position: relative; perspective: 800px; }
+        .envelope { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.8s ease; }
+        .envelope.opened { transform: rotateX(180deg); }
+        .envelope-front { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: linear-gradient(180deg,#f5e6d3 0%,#e8d5b8 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px solid #c4a882; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 60%; background: linear-gradient(180deg,#eedcc8 0%,#e8d5b8 100%); clip-path: polygon(0 0, 50% 60%, 100% 0); border-radius: 8px 8px 0 0; z-index: 2; }
+        .envelope-seal { width: 40px; height: 40px; background: var(--barca-red); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 3; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.2rem; box-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+        .envelope-heart { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; z-index: 1; opacity: 0.6; }
+        .click-hint { font-size: 0.75rem; color: #999; margin-top: 10px; letter-spacing: 1px; }
+
+        /* ========== LETTER ========== */
+        .letter-paper { background: #fffef7; border-radius: 5px; padding: 25px 20px; width: 100%; max-width: 350px; border: 1px solid #e0d5c1; box-shadow: 3px 3px 10px rgba(0,0,0,0.08); text-align: left; line-height: 1.8; font-size: 0.85rem; color: #444; max-height: 45vh; overflow-y: auto; }
+        .letter-paper .dear { font-size: 1rem; font-weight: bold; color: var(--barca-blue); margin-bottom: 10px; }
+        .letter-paper .sign-off { margin-top: 15px; font-style: italic; color: var(--barca-red); }
+
+        /* ========== TICKET ========== */
+        .ticket-real { background: linear-gradient(180deg,#1a1a2e 0%,#0d0d1a 100%); border-radius: 12px; padding: 0; width: 100%; max-width: 320px; position: relative; border: 2px solid #FFD700; box-shadow: 0 15px 35px rgba(0,0,0,0.4); overflow: hidden; }
+        .ticket-top { background: linear-gradient(135deg, #004D98, #002060); padding: 20px; text-align: center; border-bottom: 2px dashed rgba(255,215,0,0.4); }
+        .ticket-bottom { background: linear-gradient(135deg, #A50044, #800030); padding: 20px; text-align: center; }
+        .ticket-logo { font-size: 2rem; margin-bottom: 5px; }
+        .ticket-title { color: #FFD700; font-weight: bold; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; }
+        .ticket-match-big { color: #fff; font-size: 1.4rem; font-weight: bold; margin: 8px 0; letter-spacing: 1px; }
+        .ticket-vs { color: #FFD700; font-size: 0.8rem; letter-spacing: 2px; }
+        .ticket-info-row { display: flex; justify-content: space-between; color: #ddd; font-size: 0.7rem; margin: 5px 0; letter-spacing: 1px; }
+        .ticket-info-row span:last-child { font-weight: bold; color: #FFD700; }
+        .ticket-barcode { font-family: 'Courier New', monospace; color: rgba(255,255,255,0.5); font-size: 0.55rem; letter-spacing: 4px; margin-top: 8px; }
+        .ticket-note-real { color: #FFD700; font-size: 0.7rem; font-style: italic; margin-top: 12px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; text-align: center; line-height: 1.5; }
+        .ticket-circle-left, .ticket-circle-right { position: absolute; width: 22px; height: 22px; background: #fffdf8; border-radius: 50%; top: 40%; transform: translateY(-50%); border: 2px solid #FFD700; z-index: 5; }
+        .ticket-circle-left { left: -13px; }
+        .ticket-circle-right { right: -13px; }
+
+        /* ========== COMIC ========== */
+        .comic-page { background: #fffef9; padding: 20px; border-radius: 10px; width: 100%; max-width: 360px; border: 3px solid #333; box-shadow: 5px 5px 0 rgba(0,0,0,0.15); position: relative; }
+        .comic-title { font-family: 'Impact', 'Arial Black', sans-serif; font-size: 1.3rem; color: #333; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; border-bottom: 3px solid #333; padding-bottom: 8px; }
+        .comic-panel { background: #fff; border: 3px solid #333; border-radius: 10px; padding: 18px; margin-bottom: 15px; position: relative; box-shadow: 3px 3px 0 rgba(0,0,0,0.1); }
+        .comic-scene { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; min-height: 80px; flex-wrap: wrap; justify-content: center; }
+        .character { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .character-avatar { width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; border: 2px solid #333; }
+        .character-avatar.meryem { background: #fdf0e6; }
+        .character-avatar.souhail { background: #e6eef8; }
+        .character-name { font-size: 0.65rem; font-weight: bold; color: #555; text-transform: uppercase; letter-spacing: 1px; }
+        .speech-bubble { background: #fff; border: 3px solid #333; border-radius: 20px 20px 20px 5px; padding: 12px 16px; font-size: 0.8rem; color: #333; position: relative; max-width: 220px; line-height: 1.4; font-style: italic; }
+        .speech-bubble.souhail-bubble { border-radius: 20px 20px 5px 20px; background: #e6eef8; }
+        .speech-bubble.laugh-bubble { border-radius: 20px 20px 20px 20px; background: #fff5f5; border-style: dashed; font-size: 1.2rem; text-align: center; }
+        .comic-action { text-align: center; font-size: 0.85rem; color: #666; font-style: italic; margin-top: 8px; padding: 6px; background: #f9f9f9; border-radius: 5px; }
+
+        /* ========== FINAL ========== */
+        .final-message { font-size: 1.1rem; line-height: 1.8; color: var(--dark); max-width: 350px; }
+        .signature { font-family: 'Brush Script MT', 'Georgia', cursive; font-size: 2rem; color: var(--barca-red); margin-top: 20px; }
+        .hearts-bg { position: fixed; pointer-events: none; z-index: 0; font-size: 1.5rem; opacity: 0.35; }
+        .confetti-piece { position: absolute; font-size: 1.5rem; animation: confetti 1.5s ease-out forwards; pointer-events: none; z-index: 10; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+
+    <!-- ========== PAGE 0 : PASSCODE avec LOGO IMAGE ========== -->
+    <div class="page active" id="page-passcode">
+        <div class="barca-header">
+            <div class="barca-crest">
+                <!-- 📷 REMPLACE "barca-logo.png" par le chemin de ton image du logo FC Barcelone -->
+                <img src="ton-image-barca.jpg" alt="FC Barcelona">
+            </div>
+            <span style="font-weight:bold;color:var(--barca-blue);letter-spacing:1px;">FC BARCELONA</span>
+        </div>
+        <div class="passcode-container">
+            <p class="passcode-title">🔐 Entre a passcode</p>
+            <p class="passcode-subtitle">🔵 Més que un code 🔴</p>
+            <div class="passcode-display" id="passcodeDots">
+                <div class="passcode-dot"></div>
+                <div class="passcode-dot"></div>
+                <div class="passcode-dot"></div>
+                <div class="passcode-dot"></div>
+            </div>
+            <div class="numpad" id="numpad">
+                <button class="num-btn" data-num="1">1</button>
+                <button class="num-btn" data-num="2">2</button>
+                <button class="num-btn" data-num="3">3</button>
+                <button class="num-btn" data-num="4">4</button>
+                <button class="num-btn" data-num="5">5</button>
+                <button class="num-btn" data-num="6">6</button>
+                <button class="num-btn" data-num="7">7</button>
+                <button class="num-btn" data-num="8">8</button>
+                <button class="num-btn" data-num="9">9</button>
+                <button class="num-btn" data-num="0">0</button>
+                <button class="num-btn" data-num="+">+</button>
+                <button class="num-btn" data-num="←" style="font-size:0.9rem;">←</button>
+            </div>
+            <p class="hint-text">hint - about 💙❤️</p>
+        </div>
+    </div>
+
+    <!-- ========== PAGE 1 : CAMERA INSTAX ========== -->
+    <div class="page" id="page-camera">
+        <p style="font-size:1rem;font-weight:bold;color:var(--dark);margin-bottom:20px;">📸 get ready to take a picture !!</p>
+        <div class="instax-body" id="cameraButton">
+            <div class="instax-photo-area" style="background:#0a0a0a;">
+                <!-- 📷 REMPLACE "souhail-photo.jpg" par le chemin de la photo que tu veux afficher -->
+                <img src="instax-camera.png" alt="Photo de Souhail" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="instax-viewfinder"></div>
+            <div class="instax-flash-module">FLASH</div>
+            <div class="instax-lens"></div>
+            <div class="instax-brand">instax</div>
+            <div class="instax-model">mini 5E</div>
+        </div>
+        <div class="flash-effect" id="flash"></div>
+        <button class="btn-next hidden" id="afterPhotoBtn" onclick="nextPage('page-developing')">Voir la photo ➡️</button>
+    </div>
+
+    <!-- ========== PAGE 2 : DEVELOPING PHOTO ========== -->
+    <div class="page" id="page-developing">
+        <p style="font-weight:bold;color:#555;margin-bottom:5px;">instax</p>
+        <p style="font-weight:bold;margin-bottom:15px;color:var(--barca-blue);">mini-SE</p>
+        <div class="instax-print">
+            <div class="instax-photo-area" id="developingPhoto">
+                <span style="font-size:3rem;">⏳</span>
+            </div>
+            <div class="instax-photo-label">développement en cours...</div>
+        </div>
+        <p style="margin-top:12px;font-weight:bold;color:var(--barca-blue);cursor:pointer;letter-spacing:1px;" id="cliqueToSee" onclick="nextPage('page-no-pic')">clique to see ur pic 📸</p>
+    </div>
+
+    <!-- ========== PAGE 3 : PHOTO INSTAX (remplacement du "oops") ========== -->
+    <div class="page" id="page-no-pic">
+        <p style="font-weight:bold;color:#555;margin-bottom:5px;">instax</p>
+        <p style="font-weight:bold;margin-bottom:15px;color:var(--barca-blue);">mini-SE</p>
+        <div class="instax-print">
+            <div class="instax-photo-area" style="background:#0a0a0a;">
+                <!-- 📷 REMPLACE "souhail-photo.jpg" par le chemin de la photo que tu veux afficher -->
+                <img src="photo-manquante.jpg.jpeg" alt="Photo de Souhail" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <span>oops i didn't found</span><span>any picture of uu</span><span>f insta hhhh</span>
+            <div class="instax-photo-label">— souvenir instantané —</div>
+        </div>
+        <button class="btn-next" onclick="nextPage('page-balloons')">Continuer 🎁</button>
+    </div>
+
+    <!-- ========== PAGE 4 : BALLOONS ========== -->
+    <div class="page" id="page-balloons">
+        <div class="balloons-container">🎈🎈🎈🎈🎈🎈</div>
+        <p class="wish-text">🎂 Make a wish 🎂</p>
+        <button class="btn-next btn-red" onclick="nextPage('page-gifts')">🎁 Voir les surprises 🎁</button>
+    </div>
+
+    <!-- ========== PAGE 5 : GIFTS avec IMAGES de cadeaux ========== -->
+    <div class="page" id="page-gifts">
+        <p style="font-size:1.2rem;margin-bottom:8px;font-weight:bold;">🎀 Gifts for you</p>
+        <p style="margin-bottom:20px;color:#888;font-size:0.85rem;">Click any of these</p>
+        <div class="gifts-grid">
+            <div class="gift-box" onclick="nextPage('page-cake')">
+                <!-- 📷 REMPLACE "cake-gift.png" par une image de gâteau cadeau -->
+                <img src="cadeau.jpg" alt="Gâteau">
+                <span class="gift-number">GIFT 1</span>
+            </div>
+            <div class="gift-box" onclick="nextPage('page-envelope')">
+                <!-- 📷 REMPLACE "envelope-gift.png" par une image d'enveloppe cadeau -->
+                <img src="cadeau.jpg" alt="Enveloppe">
+                <span class="gift-number">GIFT 2</span>
+            </div>
+            <div class="gift-box" onclick="nextPage('page-ticket')">
+                <!-- 📷 REMPLACE "ticket-gift.png" par une image de billet cadeau -->
+                <img src="cadeau.jpg" alt="Ticket">
+                <span class="gift-number">GIFT 3</span>
+            </div>
+        </div>
+        <button class="btn-next hidden" id="continueAfterGifts" onclick="nextPage('page-comic1')">Best Moments 💫</button>
+    </div>
+
+    <!-- ========== PAGE CAKE (GIFT 1) ========== -->
+    <div class="page" id="page-cake">
+        <p style="font-weight:bold;font-size:1.1rem;color:var(--barca-red);margin-bottom:10px;">🎂 Gift 1 🎂</p>
+        <div class="cake-container" id="cakeContainer">
+            <div class="candles" id="candles">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+            <div class="cake-top"></div>
+            <div class="cake-base">
+                <span class="cake-text">Happy Birthday<br>Souhail</span>
+            </div>
+        </div>
+        <button class="btn-next btn-red" id="blowCandlesBtn" onclick="tryBlowCandles()">🕯️ Souffler les bougies 🕯️</button>
+        <p style="color:var(--barca-blue);font-weight:bold;margin-top:15px;font-size:1.2rem;display:none;" id="waitMessage">Eeeh wait, make a wish first ! 🤫✨</p>
+        <button class="btn-next hidden" id="realBlowBtn" onclick="blowCandles()">💨 Souffle maintenant ! 💨</button>
+        <button class="btn-back hidden" id="backFromCake" onclick="goBackToGifts()">← Back to gifts</button>
+    </div>
+
+    <!-- ========== PAGE ENVELOPE (GIFT 2) ========== -->
+    <div class="page" id="page-envelope">
+        <p style="font-weight:bold;font-size:1.1rem;color:var(--barca-blue);margin-bottom:10px;">💌 Gift 2 💌</p>
+        <div class="envelope-container" id="envelopeContainer" onclick="openEnvelope()">
+            <div class="envelope" id="envelopeEl">
+                <div class="envelope-front">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal">💙</div>
+                    <div class="envelope-heart">❤️</div>
+                </div>
+            </div>
+        </div>
+        <p class="click-hint" id="envelopeHint">👆 Clique sur l'enveloppe pour l'ouvrir</p>
+        <div class="letter-paper hidden" id="letterContent">
+            <p class="dear">Dear Souhail,</p>
+            <p>You know what's crazy ? Three years ago, we were just two strangers who happened to cross paths. Coincidence ? Maybe. But looking back now... I think the universe knew exactly what it was doing.</p>
+            <p>Somehow, you became the person who listens to my never-ending stories — yes, even the boring ones — without ever telling me to shut up. (You deserve a medal for that, honestly hhhh audios f total fihom ktr mn 30min 😂).</p>
+            <p>You're the one who hypes up every single idea I have, even the ones that make absolutely no sense. <em>"Meryem, you want to do WHAT ? ... Okay, I'm in."</em> That's you.</p>
+            <p>This is just a tiny reflection of how I see our friendship : simple, real, and full of moments I wouldn't trade for anything.</p>
+            <p>Thank you for being that person, Souhail. The one who's always, always by my side.</p>
+            <p class="sign-off">Happy birthday, sadiqii. Here's to more crazy ideas and boring stories. 🎂💙❤️</p>
+        </div>
+        <button class="btn-back" id="backFromLetter" onclick="goBackToGifts()" style="display:none;">← Back to gifts</button>
+    </div>
+
+    <!-- ========== PAGE TICKET (GIFT 3) ========== -->
+    <div class="page" id="page-ticket">
+        <p style="font-weight:bold;font-size:1.1rem;color:var(--barca-red);margin-bottom:15px;">🎫 Gift 3 🎫</p>
+        <div class="ticket-real">
+            <span class="ticket-circle-left"></span>
+            <span class="ticket-circle-right"></span>
+            <div class="ticket-top">
+                <div class="ticket-logo">⚽🔵🔴</div>
+                <div class="ticket-title">FC BARCELONA</div>
+                <div class="ticket-match-big">FC BARCELONA</div>
+                <div class="ticket-vs">VS</div>
+                <div class="ticket-match-big">VALENCIA CF</div>
+            </div>
+            <div class="ticket-bottom">
+                <div class="ticket-info-row"><span>📅 Date</span><span>17 Mai 2026</span></div>
+                <div class="ticket-info-row"><span>⏰ Heure</span><span>20:00</span></div>
+                <div class="ticket-info-row"><span>🏟️ Stade</span><span>Estadi Olímpic</span></div>
+                <div class="ticket-info-row"><span>📍 Ville</span><span>Barcelona</span></div>
+                <div class="ticket-info-row"><span>💺 Secteur</span><span>Amitié VIP</span></div>
+                <div class="ticket-info-row"><span>👥 Pour</span><span>Souhail & Meryem</span></div>
+                <div class="ticket-barcode">||||||||||||||||||||||||||||||||||||</div>
+            </div>
+        </div>
+        <p style="margin-top:12px;color:var(--barca-blue);font-size:0.75rem;font-style:italic;text-align:center;max-width:320px;line-height:1.5;">
+            ✨ Ce n'est pas un vrai ticket...<br>mais one day it will be a real one, why not ? ✨
+        </p>
+        <button class="btn-back" onclick="goBackToGifts()">← Back to gifts</button>
+    </div>
+
+    <!-- ========== PAGES COMIC (inchangées) ========== -->
+    <div class="page" id="page-comic1">
+        <p style="font-weight:bold;color:var(--barca-blue);margin-bottom:10px;">Best Moments · Part 1/3</p>
+        <div class="comic-page">
+            <div class="comic-title">📖 The Beginning</div>
+            <div class="comic-panel">
+                <div class="comic-scene">
+                    <div class="character"><div class="character-avatar meryem">👩‍🦱</div><span class="character-name">Meryem</span></div>
+                    <div class="speech-bubble">"On fait une partie de cartes ?"</div>
+                </div>
+                <div class="comic-scene" style="justify-content:flex-end;">
+                    <div class="speech-bubble souhail-bubble">"Let's go !"</div>
+                    <div class="character"><div class="character-avatar souhail">👦</div><span class="character-name">Souhail</span></div>
+                </div>
+                <div class="comic-action">📍 Centre de soutien · Simple partie de cartes · Rien de spécial en apparence...</div>
+            </div>
+            <div class="comic-panel">
+                <div class="comic-scene" style="justify-content:center;"><span style="font-size:3rem;">🃏🃏🃏</span></div>
+                <div class="speech-bubble laugh-bubble">"Et c'est là que tout a commencé."</div>
+                <div class="comic-action">✨ Aucun de nous ne savait que cette partie de cartes allait changer nos vies ✨</div>
+            </div>
+        </div>
+        <button class="btn-next" onclick="nextPage('page-comic2')">Souvenir suivant ➡️</button>
+    </div>
+
+    <div class="page" id="page-comic2">
+        <p style="font-weight:bold;color:var(--barca-blue);margin-bottom:10px;">Best Moments · Part 2/3</p>
+        <div class="comic-page">
+            <div class="comic-title">🏘️ The Walk</div>
+            <div class="comic-panel">
+                <div class="comic-scene" style="justify-content:center;gap:10px;">
+                    <div class="character"><div class="character-avatar meryem">👩‍🦱</div><span class="character-name">Meryem</span></div>
+                    <div class="character"><div class="character-avatar souhail">👦</div><span class="character-name">Souhail</span></div>
+                    <div class="character"><div class="character-avatar" style="background:#e6f0e6;">🧒</div><span class="character-name">Assil</span></div>
+                </div>
+                <div class="speech-bubble laugh-bubble" style="margin:0 auto;">"On se balade dans les ruelles..."</div>
+            </div>
+            <div class="comic-panel">
+                <div class="comic-scene" style="justify-content:flex-start;"><div class="speech-bubble">"Vous vous souvenez quand... 😂"</div></div>
+                <div class="comic-scene" style="justify-content:flex-end;"><div class="speech-bubble souhail-bubble">"Arrête je vais mourir de rire 🤣"</div></div>
+                <div class="comic-action">🏘️ Ruelles à côté du centre · Anecdotes drôles · Fous rires · Le trio parfait</div>
+            </div>
+        </div>
+        <button class="btn-next" onclick="nextPage('page-comic3')">Souvenir suivant ➡️</button>
+    </div>
+
+    <div class="page" id="page-comic3">
+        <p style="font-weight:bold;color:var(--barca-blue);margin-bottom:10px;">Best Moments · Part 3/3</p>
+        <div class="comic-page">
+            <div class="comic-title">🤣 The Unstoppable Laugh</div>
+            <div class="comic-panel"><div class="comic-scene" style="justify-content:center;gap:10px;"><span style="font-size:2.5rem;">📱🎬</span><span style="font-size:0.8rem;color:#888;">mini vlog en cours...</span></div></div>
+            <div class="comic-panel">
+                <div class="comic-scene" style="justify-content:flex-end;"><div class="speech-bubble souhail-bubble">" *dit un mot random* "</div><div class="character"><div class="character-avatar souhail">👦</div><span class="character-name">Souhail</span></div></div>
+                <div class="comic-scene" style="justify-content:flex-start;"><div class="character"><div class="character-avatar meryem">👩‍🦱</div><span class="character-name">Meryem</span></div><div class="speech-bubble">"🤭 ... 😄 ... 🤣🤣🤣"</div></div>
+            </div>
+            <div class="comic-panel"><div class="speech-bubble laugh-bubble" style="margin:0 auto;font-size:1rem;">"On filmait des mini vlogs,<br>des VDs avec la musique...<br>et moi j'étais TOUT LE TEMPS<br>en train de rigoler 😭"</div><div class="comic-action">🎬 Même pas besoin d'un vrai tournage. Juste nous, une caméra, et des fous rires sans fin 🎬</div></div>
+        </div>
+        <button class="btn-next" onclick="nextPage('page-final')">Suite ➡️</button>
+    </div>
+
+    <!-- ========== PAGE FINAL ========== -->
+    <div class="page" id="page-final">
+        <p class="final-message"><strong>Happy birthday again 3chiri !</strong><br>Que notre amitié continue de grandir pour toujours 💙❤️</p>
+        <p class="signature">— Meryematun ❤️</p>
+        <div style="margin-top:30px;font-size:2.5rem;">⚽🔵🔴⚽</div>
+        <p style="margin-top:20px;color:#888;font-size:0.8rem;">FC BARCELONA · 3CHIRI FOREVER</p>
+    </div>
+</div>
+
+<script>
+    // ========== PASSCODE ==========
+    const CORRECT_CODE = "2911";
+    let currentCode = "";
+    const dots = document.querySelectorAll('.passcode-dot');
+
+    document.getElementById('numpad').addEventListener('click', (e) => {
+        const btn = e.target.closest('.num-btn');
+        if (!btn) return;
+        const num = btn.dataset.num;
+        if (num === '←') {
+            if (currentCode.length > 0) currentCode = currentCode.slice(0, -1);
+            updateDots();
+            return;
+        }
+        if (num === '+') {
+            if (currentCode.length < 4) { currentCode += '+'; updateDots(); checkCode(); }
+            return;
+        }
+        if (currentCode.length < 4) { currentCode += num; updateDots(); if(currentCode.length===4) checkCode(); }
+    });
+
+    function checkCode() {
+        if(currentCode.length===4){
+            setTimeout(()=>{
+                if(currentCode===CORRECT_CODE){
+                    dots.forEach(d=>d.classList.add('filled'));
+                    setTimeout(()=>{ nextPage('page-camera'); currentCode=""; updateDots(); },500);
+                } else {
+                    dots.forEach(d=>d.classList.add('error'));
+                    setTimeout(()=>{ dots.forEach(d=>d.classList.remove('error','filled')); currentCode=""; updateDots(); },600);
+                }
+            },200);
+        }
+    }
+    function updateDots(){ dots.forEach((dot,i)=>dot.classList.toggle('filled', i<currentCode.length)); }
+
+    // ========== CAMERA ==========
+    document.getElementById('cameraButton').addEventListener('click', ()=>{
+        const flash = document.getElementById('flash');
+        flash.classList.add('active');
+        setTimeout(()=>{
+            flash.classList.remove('active');
+            document.getElementById('afterPhotoBtn').classList.remove('hidden');
+            document.getElementById('cameraButton').style.pointerEvents = 'none';
+            document.getElementById('cameraButton').style.opacity = '0.7';
+        },150);
+    });
+
+    // ========== ENVELOPE ==========
+    let envelopeOpened = false;
+    function openEnvelope() {
+        if(envelopeOpened) return;
+        envelopeOpened = true;
+        document.getElementById('envelopeEl').classList.add('opened');
+        document.getElementById('envelopeHint').classList.add('hidden');
+        setTimeout(()=>{
+            document.getElementById('envelopeContainer').classList.add('hidden');
+            document.getElementById('letterContent').classList.remove('hidden');
+            document.getElementById('backFromLetter').style.display = 'inline-block';
+        },700);
+    }
+
+    // ========== BLOW CANDLES ==========
+    let cakeClickedOnce = false;
+    function tryBlowCandles() {
+        if(!cakeClickedOnce){
+            cakeClickedOnce=true;
+            document.getElementById('blowCandlesBtn').classList.add('hidden');
+            document.getElementById('waitMessage').style.display = 'block';
+            document.getElementById('realBlowBtn').classList.remove('hidden');
+        }
+    }
+    function blowCandles() {
+        const flames = document.querySelectorAll('.flame');
+        flames.forEach((flame,i)=>{ setTimeout(()=>{ flame.classList.add('blown'); }, i*100); });
+        document.getElementById('realBlowBtn').classList.add('hidden');
+        document.getElementById('waitMessage').textContent = '🎉 Joyeux anniversaire Souhail ! 🎉';
+        document.getElementById('waitMessage').style.color = 'var(--barca-red)';
+        document.getElementById('waitMessage').style.fontSize = '1.4rem';
+        document.getElementById('backFromCake').classList.remove('hidden');
+        spawnConfetti(document.getElementById('cakeContainer'));
+    }
+
+    function spawnConfetti(container) {
+        const emojis = ['🎉','🎊','💙','❤️','⚽','✨','🎂','🕯️','🔥','💫'];
+        const rect = container.getBoundingClientRect();
+        for(let i=0;i<30;i++){
+            const piece = document.createElement('span');
+            piece.className = 'confetti-piece';
+            piece.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+            piece.style.left = rect.left + Math.random()*rect.width + 'px';
+            piece.style.top = rect.top + rect.height*0.3 + 'px';
+            piece.style.animationDuration = (1+Math.random()*2)+'s';
+            piece.style.animationDelay = Math.random()*0.8+'s';
+            document.body.appendChild(piece);
+            setTimeout(()=>piece.remove(),3000);
+        }
+    }
+
+    // ========== BACK TO GIFTS ==========
+    let giftsVisited = { cake:false, letter:false, ticket:false };
+    function goBackToGifts() {
+        const pageId = document.querySelector('.page.active').id;
+        if(pageId === 'page-cake') giftsVisited.cake = true;
+        if(pageId === 'page-envelope') giftsVisited.letter = true;
+        if(pageId === 'page-ticket') giftsVisited.ticket = true;
+        if(giftsVisited.cake && giftsVisited.letter && giftsVisited.ticket){
+            document.getElementById('continueAfterGifts').classList.remove('hidden');
+        }
+        nextPage('page-gifts');
+    }
+
+    // ========== NAVIGATION ==========
+    function nextPage(pageId) {
+        document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+        const nextPageEl = document.getElementById(pageId);
+        if(nextPageEl){
+            nextPageEl.classList.add('active');
+            document.getElementById('app').scrollIntoView({ behavior:'smooth' });
+            if(pageId === 'page-envelope'){
+                envelopeOpened = false;
+                document.getElementById('envelopeEl').classList.remove('opened');
+                document.getElementById('envelopeContainer').classList.remove('hidden');
+                document.getElementById('letterContent').classList.add('hidden');
+                document.getElementById('envelopeHint').classList.remove('hidden');
+                document.getElementById('backFromLetter').style.display = 'none';
+            }
+        }
+    }
+
+    // ========== FLOATING HEARTS ==========
+    function createFloatingHearts(){
+        const hearts = ['💙','❤️','⚽','✨','💫','💝','🌟'];
+        setInterval(()=>{
+            const heart = document.createElement('span');
+            heart.className = 'hearts-bg';
+            heart.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+            heart.style.left = Math.random()*100+'%';
+            heart.style.top = '-5%';
+            heart.style.position = 'fixed';
+            heart.style.animation = `float ${2+Math.random()*3}s ease-in-out`;
+            heart.style.zIndex = '0';
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(),4000);
+        },1500);
+    }
+    createFloatingHearts();
+</script>
+</body>
+</html>
